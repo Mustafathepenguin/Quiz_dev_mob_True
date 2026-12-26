@@ -9,7 +9,33 @@ class PageQuestion extends StatefulWidget {
 
 class _PageQuestionState extends State<PageQuestion> {
   //Questionnaire d exemple : membre D
-  
+    final List<Map<String, dynamic>> question = [
+    {
+      'question': 'Quel langage utilise Flutter ?',
+      'reponses': ['Java', 'Dart', 'Python'],
+      'bonne': 1, // Dart (on compte à partir de 0)
+    },
+    {
+      'question': 'Quel widget affiche du texte ?',
+      'reponses': ['Text', 'Image', 'Icon'],
+      'bonne': 0, // Text
+    },
+    {
+      'question': 'Quel widget aligne les éléments verticalement ?',
+      'reponses': ['Row', 'Stack', 'Column'],
+      'bonne': 2, // Column
+    },
+    {
+      'question': 'Quelle méthode met à jour l\'écran ?', // \' pour l'apostrophe
+      'reponses': ['setState', 'initState', 'dispose'],
+      'bonne': 0, // setState
+    },
+    {
+      'question': 'Dans quel fichier déclare-t-on les dépendances ?',
+      'reponses': ['main.dart', 'pubspec.yaml', 'README.md'],
+      'bonne': 1, // pubspec.yaml
+    },
+  ];
   int index = 0;
   int score = 0;
   void repondre(int choix) {
@@ -34,13 +60,13 @@ class _PageQuestionState extends State<PageQuestion> {
   Widget build(BuildContext context) {
     final q = question[index];
     return Scaffold(
-    appBar: AppBar(title: Text('Question ${index + 1}/ ${questions.length}'),),
+    appBar: AppBar(title: Text('Question ${index + 1}/ ${question.length}'),),
     body: Padding(padding: const EdgeInsets.all(20),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch, //bouton large
       children: [Text(q['question'],style: TextStyle(fontSize: 22),),
       const SizedBox(height: 20),
-      for (int i = 0 ;< q['reponse'].length; i++)
+      for (int i = 0 ; i < q['reponse'].length; i++)
       ElevatedButton(onPressed:() => repondre(i), child: Text(q['reponses'][i]),
       ),
       ],
