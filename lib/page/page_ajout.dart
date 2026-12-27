@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../donnees/page_questions.dart';
 import '../modele/page_question.dart';
 
@@ -88,9 +89,18 @@ class _PageAjoutState extends State<PageAjout> {
           DropdownButton<int>(
             value: _bonneReponse,
             items: const [
-              DropdownMenuItem(value: 0, child: Text('Bonne réponse : choix 1')),
-              DropdownMenuItem(value: 1, child: Text('Bonne réponse : choix 2')),
-              DropdownMenuItem(value: 2, child: Text('Bonne réponse : choix 3')),
+              DropdownMenuItem(
+                value: 0,
+                child: Text('Bonne réponse : choix 1'),
+              ),
+              DropdownMenuItem(
+                value: 1,
+                child: Text('Bonne réponse : choix 2'),
+              ),
+              DropdownMenuItem(
+                value: 2,
+                child: Text('Bonne réponse : choix 3'),
+              ),
             ],
             onChanged: (valeur) {
               setState(() {
@@ -99,10 +109,7 @@ class _PageAjoutState extends State<PageAjout> {
             },
           ),
           if (_errorMessage != null) Text(_errorMessage!),
-          ElevatedButton(
-            onPressed: _ajouter,
-            child: const Text('Ajouter'),
-          ),
+          ElevatedButton(onPressed: _ajouter, child: const Text('Ajouter')),
           const Divider(),
           for (int i = 0; i < questions.length; i++)
             ListTile(
