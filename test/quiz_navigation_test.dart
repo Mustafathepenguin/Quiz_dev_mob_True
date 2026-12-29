@@ -9,7 +9,8 @@ void main() {
   ) async {
     await tester.pumpWidget(const MaterialApp(home: PageAccueil()));
 
-    expect(find.text('Niveau 3 indisponible'), findsOneWidget);
+    expect(find.text('Niveau 3'), findsOneWidget);
+    expect(find.text('Indisponible'), findsNWidgets(6));
     expect(
       find.byWidgetPredicate(
         (widget) => widget is ElevatedButton && widget.onPressed == null,
